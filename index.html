@@ -1,380 +1,155 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>AIDesk - One desk for every AI conversation</title>
-    <meta
-      name="description"
-      content="AIDesk is a local-first desktop workspace for using, saving, searching, and syncing AI conversations across providers."
-    />
-    <meta name="theme-color" content="#102033" />
-    <meta property="og:title" content="AIDesk" />
-    <meta
-      property="og:description"
-      content="Run multiple AI providers, save important chats, build a searchable vault, and sync your workspace when you are ready."
-    />
+    <title>AI Desk</title>
+    <meta name="description" content="Use your AI accounts in one desktop app, and keep the answers you want on your own computer." />
+    <meta property="og:title" content="AI Desk" />
+    <meta property="og:description" content="All your AI chats in one desktop app." />
     <meta property="og:type" content="website" />
     <meta property="og:image" content="assets/aidesk-og.png" />
-    <link rel="icon" href="assets/aidesk-icon.png" />
-    <link rel="apple-touch-icon" href="assets/aidesk-icon.png" />
+    <link rel="icon" href="assets/aidesk-icon.png" media="(prefers-color-scheme: light)" />
+    <link rel="icon" href="assets/aidesk-icon-dark.png" media="(prefers-color-scheme: dark)" />
     <link rel="stylesheet" href="styles.css" />
+    <script src="theme.js"></script>
   </head>
   <body>
-    <header class="site-header" data-header>
-      <a class="brand" href="#top" aria-label="AIDesk home">
-        <img src="assets/aidesk-mark.png" alt="" />
-        <span>AIDesk</span>
-      </a>
-
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-
-      <nav id="site-nav" class="site-nav" aria-label="Primary navigation">
-        <a href="#features">Features</a>
-        <a href="#sync">Cloud Sync</a>
-        <a href="#marketplace">Marketplace</a>
-        <a href="#pricing">Pricing</a>
-        <a href="#download">Download</a>
-      </nav>
-
-      <a class="header-cta" href="https://github.com/YaserAlOsh/aidesk-releases/releases/latest">
-        Download
-      </a>
+    <header class="bar">
+      <a class="brand" href="#top"><svg viewBox="64 64 184 180" aria-hidden="true"><path d="M69 234 147 73Q149 69 153 69H166Q169 69 171 73L197 114Q199 117 195 119L180 127Q176 129 174 125L158 97 95 236Q94 239 90 239H72Q66 239 69 234ZM148 219Q148 215 152 215H212Q220 215 217 208L193 158Q191 154 195 152L207 146Q211 144 213 148L239 201Q247 217 237 229Q230 239 215 239H152Q148 239 148 235Z"/></svg><span>AIDESK</span></a>
+      <div class="actions">
+        <button class="theme" type="button" data-theme-toggle aria-label="Switch between light and dark">◐</button>
+        <a class="button small" href="https://github.com/YaserAlOsh/aidesk-releases/releases">Download beta</a>
+      </div>
     </header>
 
     <main id="top">
-      <section class="hero" aria-labelledby="hero-title">
-        <div class="hero-backdrop" aria-hidden="true"></div>
-        <div class="hero-content">
-          <div class="hero-copy">
-            <p class="eyebrow">Local-first AI workspace for Windows and Linux</p>
-            <h1 id="hero-title">AIDesk</h1>
-            <p class="hero-lede">
-              One focused desk for ChatGPT, Claude, Gemini, DeepSeek, Perplexity, local models,
-              saved chats, citations, artifacts, files, and the prompts worth keeping.
-            </p>
-            <div class="hero-actions">
-              <a class="button button-primary" href="https://github.com/YaserAlOsh/aidesk-releases/releases/latest">
-                Download latest
-              </a>
-              <a class="button button-secondary" href="#pricing">See free limits</a>
-            </div>
-            <div class="hero-facts" aria-label="Product highlights">
-              <span>Free beta includes 50 saved chats</span>
-              <span>Bring your own AI accounts</span>
-              <span>Cloud sync for paid users</span>
-            </div>
-          </div>
-
-          <div class="product-stage" aria-label="AIDesk product preview">
-            <div class="window-shell">
-              <div class="window-bar">
-                <span></span>
-                <span></span>
-                <span></span>
-                <strong>AIDesk workspace</strong>
-              </div>
-              <div class="app-preview">
-                <aside class="preview-sidebar">
-                  <img src="assets/aidesk-icon.png" alt="" />
-                  <button class="active" type="button">Chat</button>
-                  <button type="button">Vault</button>
-                  <button type="button">Tools</button>
-                  <button type="button">Sync</button>
-                </aside>
-                <div class="preview-main">
-                  <div class="tab-row">
-                    <span>ChatGPT</span>
-                    <span>Claude</span>
-                    <span>Gemini</span>
-                    <span>Local</span>
-                  </div>
-                  <div class="conversation-grid">
-                    <div class="chat-pane">
-                      <div class="message user">Compare these answers and save the best one.</div>
-                      <div class="message ai">
-                        Draft saved to Vault. Citations and provider output are ready for review.
-                      </div>
-                      <div class="prompt-box">
-                        <span>Broadcast prompt</span>
-                        <strong>4 providers</strong>
-                      </div>
-                    </div>
-                    <div class="vault-pane">
-                      <div class="pane-title">Unified memory</div>
-                      <div class="vault-item">
-                        <span></span>
-                        <p>Market research summary</p>
-                      </div>
-                      <div class="vault-item">
-                        <span></span>
-                        <p>Product launch prompt</p>
-                      </div>
-                      <div class="vault-item">
-                        <span></span>
-                        <p>Verified output proof</p>
-                      </div>
-                      <div class="sync-badge">Cloud sync ready</div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+      <section class="hero">
+        <h1>All your AI chats, in one desktop app.</h1>
+        <p class="lede">Use ChatGPT, Claude, Gemini and other AI services with your own accounts, and keep the answers you want on your own computer.</p>
+        <a class="button" href="https://github.com/YaserAlOsh/aidesk-releases/releases">Download the beta</a>
+        <p class="note">Free for Windows, and also available for Apple Silicon Macs and Linux.</p>
+        <figure class="shot wide"><img class="l" src="assets/screenshots/library-light.webp" width="1600" height="955" alt="The AI Desk Library with saved chats." /><img class="d" src="assets/screenshots/library-dark.webp" width="1600" height="955" loading="lazy" alt="The AI Desk Library with saved chats." /></figure>
       </section>
 
-      <section class="signal-strip" aria-label="AIDesk capabilities">
-        <div>
-          <strong>Multi-provider</strong>
-          <span>Work across the AI services you already use.</span>
+      <h2 class="section-title">What you can do</h2>
+
+      <section class="row">
+        <div><h3>Every AI in its own tab</h3><p>Sign in once, and keep as many chats open as you like, including private ones for a second account.</p></div>
+        <div class="demo providers" aria-hidden="true"><b>ChatGPT</b><b>Claude</b><b>Gemini</b><b>Perplexity</b><b>DeepSeek</b><b>Grok</b><b>Mistral</b><b>Copilot</b><b>Google AI Studio</b><b>Google AI Mode</b><b>Ollama</b></div>
+      </section>
+      <section class="row flip">
+        <div><h3>Ask several at once</h3><p>Write a question once, send it to the AIs you pick, and read two answers side by side.</p></div>
+        <div class="demo compare" aria-hidden="true"><span class="bubble">Which plan is better?</span><div class="panes">
+          <div class="pane"><b>ChatGPT</b><i></i><i></i><i class="short"></i></div><div class="pane"><b>Claude</b><i></i><i class="short"></i><i></i></div></div></div>
+      </section>
+      <section class="row">
+        <div><h3>Save and export your chats</h3><p>Saved chats go to a Library on your computer, where you can search them and export them to Markdown or PDF.</p></div>
+        <figure class="shot"><img class="l" src="assets/screenshots/reader-light.webp" width="1400" height="1131" loading="lazy" alt="A saved chat with search and export buttons." /><img class="d" src="assets/screenshots/reader-dark.webp" width="1400" height="1131" loading="lazy" alt="A saved chat with search and export buttons." /></figure>
+      </section>
+      <section class="row flip">
+        <div><h3>Keep a whole job together</h3><p>A project holds your chats and notes in one place, so you can attach them to your next question.</p></div>
+        <figure class="shot"><img class="l" src="assets/screenshots/project-light.webp" width="1500" height="725" loading="lazy" alt="A project with saved chats beside its notes." /><img class="d" src="assets/screenshots/project-dark.webp" width="1500" height="725" loading="lazy" alt="A project with saved chats beside its notes." /></figure>
+      </section>
+      <section class="row">
+        <div><h3>Ask about your own files</h3><p>Add a folder of code or documents as a source, and put the parts you need into your prompt.</p></div>
+        <figure class="shot"><img class="l" src="assets/screenshots/sources-light.webp" width="1400" height="768" loading="lazy" alt="The Sources view with two added folders." /><img class="d" src="assets/screenshots/sources-dark.webp" width="1400" height="768" loading="lazy" alt="The Sources view with two added folders." /></figure>
+      </section>
+      <section class="preview">
+        <h3>Everything your chats make, in one side panel</h3>
+        <p>Code, documents, web pages, files and links are collected beside the chat and kept there, so you can find them again, open them and export them. You can also preview them, for example by running a web page or reading LaTeX as a PDF.</p>
+        <div class="pair">
+        <div class="item">
+          <figure class="source"><figcaption>puzzle.html</figcaption><pre><code><b>&lt;h1</b><b>&gt;</b>5×5 Crate Puzzle<b>&lt;/h1</b><b>&gt;</b>
+<b>&lt;span</b> id="moves"<b>&gt;</b>Moves: 0 / 51<b>&lt;/span</b><b>&gt;</b>
+<b>&lt;div</b> id="board"<b>&gt;</b><b>&lt;/div</b><b>&gt;</b>
+<b>&lt;script</b><b>&gt;</b>
+  const level = [<em>'B...B'</em>, <em>'.C.C.'</em>,
+    <em>'P.B..'</em>, <em>'.C.C.'</em>, <em>'B....'</em>];
+  level.forEach(drawRow);
+<b>&lt;/script</b><b>&gt;</b></code></pre></figure>
+          <span class="arrow" aria-hidden="true">↓</span>
+          <figure class="shot"><img class="l" src="assets/screenshots/html-panel-light.webp" width="1190" height="1378" loading="lazy" alt="The side panel with a puzzle game running from HTML." /><img class="d" src="assets/screenshots/html-panel-dark.webp" width="1190" height="1378" loading="lazy" alt="The side panel with a puzzle game running from HTML." /></figure>
         </div>
-        <div>
-          <strong>Searchable vault</strong>
-          <span>Keep your useful chats without digging through browser tabs.</span>
+        <div class="item">
+          <figure class="source"><figcaption>payback-study.tex</figcaption><pre><code><b>\section</b>{Model}
+<b>\begin</b>{align}
+S_t &amp;= E_0 (1-d)^{t-1}\, p_0 (1+g)^{t-1}, \\
+<b>\mathrm</b>{NPV} &amp;= -C_0 +
+  <b>\sum</b>_{t=1}^{25} <b>\frac</b>{S_t - M_t}{(1+r)^t},
+<b>\end</b>{align}
+<b>\addplot</b>[very thick, teal]
+  {-11.2 + 0.91*x + 0.008*x^2};</code></pre></figure>
+          <span class="arrow" aria-hidden="true">↓</span>
+          <figure class="shot"><img class="l" src="assets/screenshots/latex-panel-light.webp" width="1048" height="1280" loading="lazy" alt="The side panel with a PDF compiled from LaTeX." /><img class="d" src="assets/screenshots/latex-panel-dark.webp" width="1048" height="1280" loading="lazy" alt="The side panel with a PDF compiled from LaTeX." /></figure>
         </div>
-        <div>
-          <strong>Paid cloud layer</strong>
-          <span>Sync and web viewing become the business model.</span>
         </div>
       </section>
-
-      <section id="features" class="section section-light">
-        <div class="section-heading">
-          <p class="eyebrow">What it does</p>
-          <h2>A practical workspace for people who already live inside AI chats.</h2>
-          <p>
-            AIDesk keeps the daily workflow fast: open providers side by side, send prompts,
-            collect useful answers, and turn scattered conversations into a local knowledge base.
-          </p>
-        </div>
-
-        <div class="feature-grid">
-          <article>
-            <span class="feature-dot dot-blue"></span>
-            <h3>Provider sessions</h3>
-            <p>Launch and organize multiple AI providers in one desktop workspace.</p>
-          </article>
-          <article>
-            <span class="feature-dot dot-orange"></span>
-            <h3>Prompt broadcasting</h3>
-            <p>Send one prompt to selected providers and compare the useful parts faster.</p>
-          </article>
-          <article>
-            <span class="feature-dot dot-green"></span>
-            <h3>Saved chat vault</h3>
-            <p>Save important messages, search them later, and export when you need to move.</p>
-          </article>
-          <article>
-            <span class="feature-dot dot-cyan"></span>
-            <h3>Citations and artifacts</h3>
-            <p>Pull out links, generated files, code blocks, reports, and reusable outputs.</p>
-          </article>
-          <article>
-            <span class="feature-dot dot-indigo"></span>
-            <h3>Workspace tools</h3>
-            <p>Bring files, source context, media trimming, OCR, and terminal workflows closer to chat.</p>
-          </article>
-          <article>
-            <span class="feature-dot dot-rose"></span>
-            <h3>Local-first control</h3>
-            <p>Use AIDesk without giving up the habit-forming local workflow that makes it valuable.</p>
-          </article>
-        </div>
+      <section class="row">
+        <div><h3>Build a team of AIs</h3><p>Connect them as nodes in a visual editor. They can work in turn, so one researches and the next one writes, or in parallel, so several tackle the same job at once and another brings their answers together.</p></div>
+        <figure class="shot tall"><img class="l" src="assets/screenshots/workflow-light.webp" width="900" height="930" loading="lazy" alt="A visual workflow where research branches into two parallel plans that a fourth AI compares." /><img class="d" src="assets/screenshots/workflow-dark.webp" width="900" height="930" loading="lazy" alt="A visual workflow where research branches into two parallel plans that a fourth AI compares." /></figure>
+      </section>
+      <section class="row flip">
+        <div><h3>45 tools close at hand</h3><p>Turn an answer into a Word file or slides, or clean it up before you paste it somewhere else.</p></div>
+        <figure class="shot narrow"><img class="l" src="assets/screenshots/toolbox-light.webp" width="686" height="1020" loading="lazy" alt="The Toolbox with its list of tools." /><img class="d" src="assets/screenshots/toolbox-dark.webp" width="686" height="1020" loading="lazy" alt="The Toolbox with its list of tools." /></figure>
+      </section>
+      <section class="row">
+        <div><h3>Start from a ready prompt</h3><p>The AI Desk Exchange has hundreds of prompts for writing, learning, planning and more.</p></div>
+        <figure class="shot"><img class="l" src="assets/screenshots/exchange-light.webp" width="1600" height="728" loading="lazy" alt="A grid of ready prompts." /><img class="d" src="assets/screenshots/exchange-dark.webp" width="1600" height="728" loading="lazy" alt="A grid of ready prompts." /></figure>
       </section>
 
-      <section id="sync" class="section split-section">
-        <div class="split-copy">
-          <p class="eyebrow">Cloud Sync</p>
-          <h2>Free locally. Paid when your workspace needs to follow you.</h2>
-          <p>
-            The clean monetization line is cloud infrastructure: account storage, multi-device state,
-            encrypted backups, and a web viewer for checking your unified chats from a phone.
-          </p>
-          <ul class="check-list">
-            <li>Desktop app remains useful before payment.</li>
-            <li>Free tier can stop at 50 saved chats.</li>
-            <li>Paid users unlock higher limits and cloud sync.</li>
-            <li>Mobile web access is view-only first, which keeps scope controlled.</li>
-          </ul>
-        </div>
-        <div class="phone-preview" aria-label="Mobile web viewer preview">
-          <div class="phone-frame">
-            <div class="phone-top"></div>
-            <div class="phone-screen">
-              <div class="mobile-header">
-                <img src="assets/aidesk-mark.png" alt="" />
-                <span>Unified Chats</span>
-              </div>
-              <div class="mobile-search">
-                <span>Search vault</span>
-              </div>
-              <div class="mobile-chat">
-                <strong>Claude</strong>
-                <p>Saved product strategy answer</p>
-              </div>
-              <div class="mobile-chat">
-                <strong>ChatGPT</strong>
-                <p>Landing page copy draft</p>
-              </div>
-              <div class="mobile-chat">
-                <strong>Perplexity</strong>
-                <p>Research with citations</p>
-              </div>
-              <div class="view-only">View only</div>
-            </div>
-          </div>
-        </div>
+      <h2 class="section-title">And more</h2>
+
+      <section class="row">
+        <div><h3>Hand a chat to another AI</h3><p>Open the <kbd>⋯</kbd> menu to move your chat to a different AI, or pin a sticky note on top of it.</p></div>
+        <figure class="shot"><img class="l" src="assets/screenshots/actions-light.webp" width="1100" height="564" loading="lazy" alt="The chat menu with Quick Workflows, Compare and sticky notes." /><img class="d" src="assets/screenshots/actions-dark.webp" width="1100" height="564" loading="lazy" alt="The chat menu with Quick Workflows, Compare and sticky notes." /></figure>
+      </section>
+      <section class="row flip">
+        <div><h3>Find it again with <kbd>Ctrl</kbd> <kbd>K</kbd></h3><p>One search box looks through your saved chats and your projects at the same time.</p></div>
+        <figure class="shot"><img class="l" src="assets/screenshots/search-light.webp" width="1007" height="442" loading="lazy" alt="Search results showing a saved chat and a project." /><img class="d" src="assets/screenshots/search-dark.webp" width="1007" height="442" loading="lazy" alt="Search results showing a saved chat and a project." /></figure>
       </section>
 
-      <section id="marketplace" class="section marketplace-section">
-        <div class="section-heading align-left">
-          <p class="eyebrow">Prompt Marketplace</p>
-          <h2>AIDesk Verified can become the trust layer for prompts.</h2>
-          <p>
-            Sellers publish proof, not the full secret. Buyers see the output, partial prompt signals,
-            votes, and an AIDesk verification that the hidden prompt produced the shown result inside AIDesk.
-          </p>
-        </div>
-
-        <div class="marketplace-layout">
-          <div class="prompt-card">
-            <div class="verified-line">
-              <span></span>
-              AIDesk Verified
-            </div>
-            <h3>Investor memo generator</h3>
-            <p class="blurred-text">Prompt hidden until purchase. Visible preview: company, market, risk, moat...</p>
-            <div class="output-proof">
-              <strong>Output proof</strong>
-              <p>Concise memo with assumptions, citations, and a decision summary.</p>
-            </div>
-            <div class="vote-row">
-              <span>128 upvotes</span>
-              <span>$9</span>
-            </div>
-          </div>
-
-          <div class="marketplace-notes">
-            <article>
-              <h3>Validation first</h3>
-              <p>Hash the hidden prompt, store the output proof, and show that the pair was created in AIDesk.</p>
-            </article>
-            <article>
-              <h3>Marketplace later</h3>
-              <p>Start with verified share cards, then add buying, payouts, reporting, and seller profiles.</p>
-            </article>
-            <article>
-              <h3>Useful even before payments</h3>
-              <p>Verified prompts create public proof and distribution before the full commerce layer exists.</p>
-            </article>
-          </div>
-        </div>
+      <section class="cards">
+        <article><div class="demo" aria-hidden="true"><span class="bubble">Answer finished</span><span class="go">Saved to Library</span></div><p>Turn on auto-save, and your chats go into the Library by themselves.</p></article>
+        <article><div class="demo" aria-hidden="true"><span class="bubble prompt">Explain <mark>{{topic}}</mark> to a <mark>{{reader}}</mark></span></div><p>Save a prompt with blanks in it, and just fill them in the next time you need it.</p></article>
+        <article><div class="demo terminal" aria-hidden="true"><code>&gt; npm test<br />✓ 12 passed</code></div><p>Keep a terminal beside your chat, and share what it shows when you want help.</p></article>
+        <article><div class="demo" aria-hidden="true"><span class="field">docs.example.com</span><span class="go">Browse</span></div><p>Read a web page in the built-in browser without leaving your work.</p></article>
       </section>
 
-      <section id="pricing" class="section section-light">
-        <div class="section-heading">
-          <p class="eyebrow">Pricing shape</p>
-          <h2>Adoption stays open. Expensive and valuable features become paid.</h2>
-          <p>
-            Pricing can change later, but the product boundary should be clear from day one.
-          </p>
-        </div>
+      <h2 class="section-title">Under the hood</h2>
 
-        <div class="pricing-grid">
-          <article class="price-card">
-            <div>
-              <p class="plan-label">Free beta</p>
-              <h3>$0</h3>
-              <p>For trying AIDesk locally and building the habit.</p>
-            </div>
-            <ul>
-              <li>50 saved chats</li>
-              <li>Local app workspace</li>
-              <li>Bring your own AI provider accounts</li>
-              <li>Manual export</li>
-              <li>No cloud sync</li>
-            </ul>
-            <a class="button button-secondary" href="#download">Download free</a>
-          </article>
-
-          <article class="price-card featured-price">
-            <div>
-              <p class="plan-label">Paid</p>
-              <h3>Price TBA</h3>
-              <p>For users who want AIDesk as their durable AI memory layer.</p>
-            </div>
-            <ul>
-              <li>Higher saved chat limits</li>
-              <li>Cloud sync when available</li>
-              <li>Unified web viewer</li>
-              <li>Encrypted backup roadmap</li>
-              <li>Marketplace seller tools later</li>
-            </ul>
-            <a class="button button-primary" href="mailto:yaseralosh@outlook.com?subject=AIDesk%20Pro%20access">
-              Request Pro access
-            </a>
-          </article>
-        </div>
+      <section class="features">
+        <article><h3>Search by meaning</h3><p>Find a saved chat by what it was about, using an index that is built on your own computer.</p></article>
+        <article><h3>Answers from your Library</h3><p>Ask a question and get an answer built from your saved chats and files, with the sources listed. Uses your own API key.</p></article>
+        <article><h3>Agentic search</h3><p>Let an AI search, read and search again across your chats, files, projects and prompts until it can answer. Uses your own API key.</p></article>
+        <article><h3>Your own context in any chat</h3><p>Pick saved chats, files or code, and attach the relevant parts to your next prompt.</p></article>
+        <article><h3>Text from scans</h3><p>Read the words in images and scanned PDFs without sending them anywhere.</p></article>
+        <article><h3>Tags and groups</h3><p>Sort your Library into collections, and let AI Desk suggest which chats belong together.</p></article>
+        <article><h3>Citations</h3><p>Collect the sources an AI quotes, and export them to Zotero formats.</p></article>
+        <article><h3>Media tools</h3><p>Trim audio and video, and adjust images before you attach them.</p></article>
+        <article><h3>API steps in workflows</h3><p>Add steps that call a model with your own key, and use conditions, retries and loops between them.</p></article>
       </section>
 
-      <section id="download" class="download-section">
-        <div>
-          <p class="eyebrow">Download</p>
-          <h2>Start with the desktop app.</h2>
-          <p>
-            AIDesk is distributed through GitHub Releases while the product is still moving fast.
-            Download the latest installer or portable build from the release page.
-          </p>
-        </div>
-        <div class="download-actions">
-          <a class="button button-primary" href="https://github.com/YaserAlOsh/aidesk-releases/releases/latest">
-            Download latest release
-          </a>
-          <a class="button button-secondary" href="mailto:yaseralosh@outlook.com?subject=AIDesk%20feedback">
-            Send feedback
-          </a>
-        </div>
-      </section>
+      <aside class="looks">
+        <p>You can also give ChatGPT, Claude and Gemini their own colours and patterns.</p>
+        <figure class="shot"><img class="l" src="assets/screenshots/bg-chatgpt-light.webp" width="1400" height="838" loading="lazy" alt="ChatGPT with a wave pattern behind it." /><img class="d" src="assets/screenshots/bg-chatgpt-dark.webp" width="1400" height="838" loading="lazy" alt="ChatGPT with a wave pattern behind it." /></figure><figure class="shot"><img class="l" src="assets/screenshots/bg-gemini-light.webp" width="1400" height="838" loading="lazy" alt="Gemini with a ring pattern behind it." /><img class="d" src="assets/screenshots/bg-gemini-dark.webp" width="1400" height="838" loading="lazy" alt="Gemini with a ring pattern behind it." /></figure>
+      </aside>
 
-      <section class="section faq-section">
-        <div class="section-heading">
-          <p class="eyebrow">FAQ</p>
-          <h2>Clear answers before people install.</h2>
-        </div>
-        <div class="faq-list">
-          <details>
-            <summary>Does AIDesk include AI credits?</summary>
-            <p>No. AIDesk is designed around the AI services, accounts, and local models you already use.</p>
-          </details>
-          <details>
-            <summary>What happens after 50 saved chats?</summary>
-            <p>The free beta can keep the app usable while asking heavy users to upgrade for larger saved history and sync.</p>
-          </details>
-          <details>
-            <summary>Will cloud sync be required?</summary>
-            <p>No. The desktop app is local-first. Sync is the paid convenience layer for users who want continuity across devices.</p>
-          </details>
-          <details>
-            <summary>What does AIDesk Verified mean?</summary>
-            <p>It means AIDesk can confirm that a hidden prompt and visible output were generated as a matched pair inside AIDesk.</p>
-          </details>
-        </div>
+      <section class="closing">
+        <h2>Try AI Desk</h2>
+        <p>Your chats and files stay on your computer, and you sign in to each AI service yourself, inside the app.</p>
+        <a class="button" href="https://github.com/YaserAlOsh/aidesk-releases/releases">Download the beta</a>
+        <p class="note">AI Desk is still in beta because we are testing it with real use, so some things may break. Free beta access lasts for a limited time, and without it you can save, copy or export 25 chats a month, and the features that use your own API key are not included. Windows and macOS may warn you because the app is not code-signed yet, and on Windows you can continue by choosing <em>More info</em>, then <em>Run anyway</em>.</p>
       </section>
     </main>
 
-    <footer class="site-footer">
-      <div>
-        <img src="assets/aidesk-mark.png" alt="" />
-        <span>AIDesk</span>
-      </div>
-      <p>Copyright <span data-year></span> AIDesk. Built for people who use AI seriously.</p>
+    <footer>
+      <p>AI Desk is not affiliated with the AI services it opens.</p>
+      <nav>
+        <a href="https://github.com/YaserAlOsh/aidesk-releases/blob/master/PRIVACY_NOTICE.md">Privacy policy</a>
+        <a href="https://yaseralosh.netlify.app/">Contact</a>
+        <a href="mailto:yaseralosh@outlook.com?subject=AI%20Desk%20beta%20feedback">Send feedback</a>
+      </nav>
     </footer>
-
-    <script src="script.js"></script>
   </body>
 </html>

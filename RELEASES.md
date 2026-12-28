@@ -1,3 +1,13 @@
+## 0.2.0 Beta - 2026-12-28
+
+- Major overhaul in UI and user experience.
+- Consistent exporting of chats. Discovering artifacts more reliably.
+- Switching between chats is faster.
+- Exporting long conversations is much faster, and very long pasted prompts no longer freeze the app.
+- The Library reader is quicker and easier to use.
+- New: Projects, the Exchange, the Output Workshop, several windows, quick workflows, shared conversation files and AI search with your own API key.
+
+
 ## v0.1.36 - 2026-06-20
 
 - updated release
